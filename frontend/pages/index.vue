@@ -36,6 +36,10 @@ function medalClass(rank: number) {
   if (rank === 3) return 'from-amber-500 to-amber-700 border-amber-500'
   return ''
 }
+
+function isMe(p: PlayerListItem) {
+  return authStore.player?.id === p.id
+}
 </script>
 
 <template>
@@ -48,13 +52,17 @@ function medalClass(rank: number) {
         v-for="p in players"
         :key="p.id"
         class="card flex animate-fade-in cursor-pointer items-center gap-3 px-4 py-3 transition-transform hover:-translate-y-0.5 hover:shadow-lg"
-        :class="p.rank_position <= 3 && 'border-2 bg-gradient-to-r ' + medalClass(p.rank_position)"
+        :class="[
+          p.rank_position <= 3 && 'border-2 bg-gradient-to-r ' + medalClass(p.rank_position),
+          isMe(p) && 'ring-4 ring-sky-400 ring-offset-2 ring-offset-forest-950',
+        ]"
         @click="navigateTo(`/players/${p.id}`)"
       >
         <RankIcon :rank-position="p.rank_position" size="lg" />
         <div class="flex-1">
           <p class="font-bold" :class="p.rank_position <= 3 ? 'text-forest-950' : 'text-forest-900'">
             {{ p.rank_position }}位　{{ p.name }}
+            <span v-if="isMe(p)" class="ml-1 rounded-full bg-sky-500 px-2 py-0.5 text-[10px] font-bold text-white align-middle">あなた</span>
           </p>
           <p class="text-xs" :class="p.rank_position <= 3 ? 'text-forest-800' : 'text-forest-500'">
             {{ playerTypeIcon(p.player_type) }} {{ playerTypeLabel(p.player_type) }}

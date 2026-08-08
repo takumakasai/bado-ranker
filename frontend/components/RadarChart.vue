@@ -47,7 +47,7 @@ const labelPoints = computed(() => Array.from({ length: 6 }, (_, i) => pointFor(
 </script>
 
 <template>
-  <svg :viewBox="`0 0 ${size} ${size}`" class="mx-auto w-full max-w-xs">
+  <svg :viewBox="`-8 -14 ${size + 16} ${size + 28}`" class="mx-auto w-full max-w-xs">
     <polygon
       v-for="(poly, i) in gridPolygons"
       :key="'grid-' + i"

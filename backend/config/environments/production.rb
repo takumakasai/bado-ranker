@@ -31,4 +31,7 @@ Rails.application.configure do
   config.force_ssl = ENV.fetch("FORCE_SSL", "false") == "true"
 
   config.log_tags = [:request_id]
+
+  # Render のホストを許可
+  config.hosts << "bado-ranker.onrender.com"
 end

@@ -48,14 +48,17 @@ export interface RankTier {
 
 /**
  * ランク階級アイコン算出 (docs/DESIGN.md)
- * 1位=👑 / 2-3位=🥈相当 / 4-10位=金盾 / 11-30位=銀盾 / 31位以下=銅盾
+ * 1位=👑 / 2位=🥈 / 3位=🥉 / 4-10位=金盾 / 11-30位=銀盾 / 31位以下=銅盾
  */
 export function getRankTier(rankPosition: number): RankTier {
   if (rankPosition === 1) {
     return { icon: '👑', label: '王者', colorClass: 'text-gold-400' }
   }
-  if (rankPosition <= 3) {
-    return { icon: '🥈', label: 'トップ3', colorClass: 'text-slate-200' }
+  if (rankPosition === 2) {
+    return { icon: '🥈', label: '2位', colorClass: 'text-slate-200' }
+  }
+  if (rankPosition === 3) {
+    return { icon: '🥉', label: '3位', colorClass: 'text-amber-500' }
   }
   if (rankPosition <= 10) {
     return { icon: '🛡️', label: '金盾', colorClass: 'text-gold-500' }
