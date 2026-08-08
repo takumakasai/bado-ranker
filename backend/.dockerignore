@@ -1,0 +1,14 @@
+.git
+.gitignore
+log/*
+tmp/*
+!log/.keep
+!tmp/.keep
+.bundle
+vendor/bundle
+node_modules
+spec
+.rspec
+README.md
+.env
+.env.*

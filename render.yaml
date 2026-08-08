@@ -1,0 +1,39 @@
+databases:
+  - name: badoranker-db
+    plan: free
+    databaseName: badoranker_production
+    user: badoranker
+
+services:
+  # Rails API
+  - type: web
+    name: badoranker-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: badoranker-db
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        value: https://badoranker-web.onrender.com
+
+  # Nuxt frontend (SSR Web Service)
+  - type: web
+    name: badoranker-web
+    runtime: docker
+    plan: free
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NUXT_PUBLIC_API_BASE
+        value: https://badoranker-api.onrender.com/api/v1
+      - key: NITRO_PORT
+        value: "3001"
