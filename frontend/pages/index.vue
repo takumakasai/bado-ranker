@@ -28,7 +28,6 @@ function openChallenge(target: PlayerListItem) {
 
 function onChallengeSubmitted() {
   showChallenge.value = false
-  load()
 }
 
 function medalClass(rank: number) {
@@ -60,6 +59,11 @@ function medalClass(rank: number) {
           <p class="text-xs" :class="p.rank_position <= 3 ? 'text-forest-800' : 'text-forest-500'">
             {{ playerTypeIcon(p.player_type) }} {{ playerTypeLabel(p.player_type) }}
           </p>
+          <p class="mt-0.5 flex gap-2 text-xs" :class="p.rank_position <= 3 ? 'text-forest-700' : 'text-forest-500'">
+            <span>🔥{{ p.stat_attack }}</span>
+            <span>🛡️{{ p.stat_defense }}</span>
+            <span>🎯{{ p.stat_technique }}</span>
+          </p>
         </div>
         <div class="flex gap-1">
           <BadgeIcon v-for="b in p.featured_badges" :key="b.id" :badge="b" size="sm" />
@@ -78,10 +82,8 @@ function medalClass(rank: number) {
     <ChallengeModal
       v-if="showChallenge && challengeTarget && authStore.player"
       match-type="singles"
-      :my-entity-id="authStore.player.id"
-      :my-rank="authStore.player.rank_position"
-      :candidates="players.map((p) => ({ id: p.id, name: p.name, rank_position: p.rank_position }))"
-      :default-defender-id="challengeTarget.id"
+      :challenger-id="authStore.player.id"
+      :opponent="{ id: challengeTarget.id, name: challengeTarget.name }"
       @close="showChallenge = false"
       @submitted="onChallengeSubmitted"
     />

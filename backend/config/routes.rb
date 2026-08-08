@@ -14,7 +14,19 @@ Rails.application.routes.draw do
       resources :players, only: [:show, :update]
 
       # チャレンジ・試合
-      resources :challenges, only: [:create]
+      resources :challenges, only: [:create] do
+        collection do
+          get :mine
+        end
+        member do
+          patch :accept
+          patch :reject
+          patch :report_result
+          patch :confirm_result
+          patch :deny_result
+          patch :acknowledge
+        end
+      end
       resources :matches, only: [:index]
 
       # クエスト・提出

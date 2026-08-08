@@ -22,16 +22,20 @@ function isActive(to: string) {
         <span class="text-2xl">🏸</span>
         <span class="bg-gradient-to-r from-gold-300 to-gold-500 bg-clip-text text-transparent">BadoRanker</span>
       </NuxtLink>
-      <NuxtLink
-        v-if="authStore.isAdmin"
-        to="/admin"
-        class="flex animate-fade-in items-center gap-1 rounded-full border border-gold-500 px-3 py-1 text-sm text-gold-300 transition-colors hover:bg-gold-500 hover:text-forest-950"
-      >
-        🛠 管理者メニュー
-      </NuxtLink>
+      <div class="flex items-center gap-3">
+        <span v-if="authStore.player" class="text-sm text-white/80">👤 {{ authStore.player.name }}</span>
+        <NuxtLink
+          v-if="authStore.isAdmin"
+          to="/admin"
+          class="flex animate-fade-in items-center gap-1 rounded-full border border-gold-500 px-3 py-1 text-sm text-gold-300 transition-colors hover:bg-gold-500 hover:text-forest-950"
+        >
+          🛠 管理者メニュー
+        </NuxtLink>
+      </div>
     </header>
 
     <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-4 pb-24">
+      <ChallengeNotifications v-if="authStore.isLoggedIn" />
       <slot />
     </main>
 

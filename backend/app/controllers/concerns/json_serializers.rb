@@ -49,6 +49,9 @@ module JsonSerializers
       rank_position: player.rank_position,
       photo_url: player.photo_url,
       club: player.club,
+      stat_attack: player.stat_attack,
+      stat_defense: player.stat_defense,
+      stat_technique: player.stat_technique,
       featured_badges: featured_badges_json(player)
     }
   end
@@ -78,6 +81,20 @@ module JsonSerializers
       challenger_rank_before: match.challenger_rank_before,
       defender_rank_before: match.defender_rank_before,
       played_at: match.played_at
+    }
+  end
+
+  def challenge_json(challenge)
+    {
+      id: challenge.id,
+      match_type: challenge.match_type,
+      status: challenge.status,
+      challenger_id: challenge.challenger_id,
+      defender_id: challenge.defender_id,
+      challenger_name: challenge.challenger&.name,
+      defender_name: challenge.defender&.name,
+      challenger_won: challenge.challenger_won,
+      updated_at: challenge.updated_at
     }
   end
 

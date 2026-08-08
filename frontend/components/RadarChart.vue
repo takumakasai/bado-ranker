@@ -74,9 +74,10 @@ const labelPoints = computed(() => Array.from({ length: 6 }, (_, i) => pointFor(
       :y="pt[1]"
       text-anchor="middle"
       dominant-baseline="middle"
-      class="fill-white text-[9px]"
+      class="fill-forest-800 text-[9px] font-semibold"
     >
-      {{ labels[i] }}
+      <tspan :x="pt[0]" dy="-4">{{ labels[i] }}</tspan>
+      <tspan :x="pt[0]" dy="11" class="fill-gold-600">{{ values[i] }}</tspan>
     </text>
   </svg>
 </template>

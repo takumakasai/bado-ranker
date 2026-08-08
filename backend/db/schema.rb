@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_06_01_000009) do
+ActiveRecord::Schema[7.1].define(version: 2024_06_01_000010) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -21,6 +21,20 @@ ActiveRecord::Schema[7.1].define(version: 2024_06_01_000009) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name"], name: "index_badges_on_name", unique: true
+  end
+
+  create_table "challenges", force: :cascade do |t|
+    t.integer "match_type", default: 0, null: false
+    t.integer "challenger_id", null: false
+    t.integer "defender_id", null: false
+    t.integer "status", default: 0, null: false
+    t.boolean "challenger_won"
+    t.boolean "challenger_acknowledged", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["challenger_id"], name: "index_challenges_on_challenger_id"
+    t.index ["defender_id"], name: "index_challenges_on_defender_id"
+    t.index ["match_type", "status"], name: "index_challenges_on_match_type_and_status"
   end
 
   create_table "matches", force: :cascade do |t|

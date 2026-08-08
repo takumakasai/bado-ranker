@@ -60,6 +60,9 @@ export interface PlayerListItem {
   name: string
   rank_position: number
   player_type: PlayerType
+  stat_attack: number
+  stat_defense: number
+  stat_technique: number
   featured_badges: FeaturedBadge[]
 }
 
@@ -119,6 +122,20 @@ export interface QuestSubmission {
   status: SubmissionStatus
   quest?: Quest
   player?: { id: number; name: string }
+}
+
+export type ChallengeStatus = 'invited' | 'accepted' | 'rejected' | 'result_reported' | 'result_denied' | 'completed'
+
+export interface ChallengeItem {
+  id: number
+  match_type: MatchType
+  status: ChallengeStatus
+  challenger_id: number
+  defender_id: number
+  challenger_name: string | null
+  defender_name: string | null
+  challenger_won: boolean | null
+  updated_at: string
 }
 
 export interface AuthResponse {

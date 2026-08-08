@@ -32,7 +32,6 @@ function openChallenge(target: PairListItem) {
 
 function onChallengeSubmitted() {
   showChallenge.value = false
-  load()
 }
 
 function winRatePercent(p: PairListItem) {
@@ -77,10 +76,8 @@ function medalClass(rank: number) {
     <ChallengeModal
       v-if="showChallenge && challengeTarget && myPair"
       match-type="doubles"
-      :my-entity-id="myPair.id"
-      :my-rank="myPair.rank_position"
-      :candidates="pairs.map((p) => ({ id: p.id, name: p.members.map((m) => m.name).join(' & '), rank_position: p.rank_position }))"
-      :default-defender-id="challengeTarget.id"
+      :challenger-id="myPair.id"
+      :opponent="{ id: challengeTarget.id, name: challengeTarget.members.map((m) => m.name).join(' & ') }"
       @close="showChallenge = false"
       @submitted="onChallengeSubmitted"
     />
