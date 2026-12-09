@@ -26,7 +26,7 @@ docker compose up --build
 初回起動時にDBマイグレーションが自動実行されます。シードデータ投入:
 
 ```bash
-docker compose exec backend bin/rails db:seed
+docker compose exec api bin/rails db:seed
 ```
 
 ### シードアカウント
@@ -40,10 +40,10 @@ docker compose exec backend bin/rails db:seed
 
 ```bash
 # Rails (RSpec)
-docker compose exec backend bundle exec rspec
+docker compose exec api bundle exec rspec
 
 # Nuxt (Playwright)
-cd frontend && npx playwright test
+cd web && npx playwright test
 ```
 
 ## デプロイ（Render）

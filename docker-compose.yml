@@ -15,8 +15,8 @@ services:
       timeout: 5s
       retries: 10
 
-  backend:
-    build: ./backend
+  api:
+    build: ./api
     environment:
       RAILS_ENV: development
       DATABASE_HOST: db
@@ -27,21 +27,21 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - ./backend:/app
+      - ./api:/app
       - bundle:/usr/local/bundle
     depends_on:
       db:
         condition: service_healthy
 
-  frontend:
-    build: ./frontend
+  web:
+    build: ./web
     environment:
       NUXT_PUBLIC_API_BASE: http://localhost:3000/api/v1
       NITRO_PORT: "3001"
     ports:
       - "3001:3001"
     depends_on:
-      - backend
+      - api
 
 volumes:
   pgdata:

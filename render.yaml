@@ -10,7 +10,7 @@ services:
     name: badoranker-api
     runtime: docker
     plan: free
-    rootDir: backend
+    rootDir: api
     dockerfilePath: ./Dockerfile
     healthCheckPath: /up
     envVars:
@@ -25,12 +25,12 @@ services:
       - key: FRONTEND_ORIGIN
         value: https://badoranker-web.onrender.com
 
-  # Nuxt frontend (SSR Web Service)
+  # Nuxt web (SSR Web Service)
   - type: web
     name: badoranker-web
     runtime: docker
     plan: free
-    rootDir: frontend
+    rootDir: web
     dockerfilePath: ./Dockerfile
     envVars:
       - key: NUXT_PUBLIC_API_BASE
