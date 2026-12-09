@@ -18,16 +18,16 @@ ActiveRecord::Base.transaction do
 
   puts "プレイヤーを作成しています..."
   player_seeds = [
-    { email: "hayate@example.com",   name: "若槻 疾風",   player_type: :speed,     club: "青葉バドミントンクラブ", handedness: :right, favorite_shot: "ジャンプスマッシュ", bio: "コート上の稲妻。誰よりも速く拾い、速く決める。", background_theme: "gold",   stats: [60, 55, 70, 98, 80, 65] },
-    { email: "gouwan@example.com",   name: "黒崎 豪腕",   player_type: :attack,    club: "鉄拳バドミントン部",     handedness: :right, favorite_shot: "パワースマッシュ",     bio: "一撃必殺のスマッシュでシャトルを叩き潰す。",     background_theme: "night",  stats: [97, 60, 55, 60, 75, 70] },
-    { email: "shizuka@example.com",  name: "白鳥 静",     player_type: :control,   club: "湖畔クラブ",             handedness: :left,  favorite_shot: "ヘアピン",             bio: "静かなコントロールで相手を静かに追い詰める。",     background_theme: "forest", stats: [55, 65, 92, 68, 70, 88] },
-    { email: "asuka@example.com",    name: "東雲 明日香", player_type: :technique, club: "暁バドミントンクラブ",   handedness: :right, favorite_shot: "カットドロップ",       bio: "多彩なショットで相手を翻弄するテクニシャン。",     background_theme: "default",stats: [65, 60, 95, 72, 68, 75] },
-    { email: "mamoru@example.com",   name: "天城 護",     player_type: :defense,   club: "守護クラブ",             handedness: :right, favorite_shot: "ロブ",                 bio: "どんな攻撃も拾いきる鉄壁のディフェンス。",         background_theme: "night",  stats: [50, 96, 60, 65, 90, 80] },
-    { email: "bannou@example.com",   name: "桜庭 万能",   player_type: :allround,  club: "桜ヶ丘バドミントン部",   handedness: :right, favorite_shot: "オールラウンド",       bio: "弱点らしい弱点がない、まさに万能選手。",           background_theme: "gold",   stats: [78, 78, 78, 78, 78, 78] },
-    { email: "ichigeki@example.com", name: "風間 一撃",   player_type: :attack,    club: "疾風バドミントン部",     handedness: :left,  favorite_shot: "クロススマッシュ",     bio: "一撃で試合の流れを変える攻撃的プレイヤー。",       background_theme: "default",stats: [90, 55, 62, 70, 65, 72] },
-    { email: "idaten@example.com",   name: "月島 韋駄天", player_type: :speed,     club: "青葉バドミントンクラブ", handedness: :right, favorite_shot: "ドライブ",             bio: "韋駄天の名に恥じぬフットワークの持ち主。",         background_theme: "forest", stats: [58, 60, 65, 95, 82, 60] },
-    { email: "teppeki@example.com",  name: "氷室 鉄壁",   player_type: :defense,   club: "守護クラブ",             handedness: :right, favorite_shot: "ブロック",             bio: "氷のように冷静沈着、崩れない鉄壁の守り。",         background_theme: "night",  stats: [52, 94, 58, 60, 85, 83] },
-    { email: "hana@example.com",     name: "陽向 花",     player_type: :technique, club: "湖畔クラブ",             handedness: :left,  favorite_shot: "ネットショット",       bio: "華麗な技巧派、コートに咲く一輪の花。",             background_theme: "gold",   stats: [60, 62, 90, 74, 66, 78] }
+    { email: "hayate@example.com",   name: "わかつき はやて",   player_type: :speed,     club: "青葉バドミントンクラブ", handedness: :right, favorite_shot: "ジャンプスマッシュ", bio: "コート上の稲妻。誰よりも速く拾い、速く決める。", background_theme: "gold",   stats: [60, 55, 70, 98, 80, 65] },
+    { email: "gouwan@example.com",   name: "くろさき ごうわん", player_type: :attack,    club: "鉄拳バドミントン部",     handedness: :right, favorite_shot: "パワースマッシュ",     bio: "一撃必殺のスマッシュでシャトルを叩き潰す。",     background_theme: "night",  stats: [97, 60, 55, 60, 75, 70] },
+    { email: "shizuka@example.com",  name: "しらとり しずか",   player_type: :control,   club: "湖畔クラブ",             handedness: :left,  favorite_shot: "ヘアピン",             bio: "静かなコントロールで相手を静かに追い詰める。",     background_theme: "forest", stats: [55, 65, 92, 68, 70, 88] },
+    { email: "asuka@example.com",    name: "しののめ あすか",   player_type: :technique, club: "暁バドミントンクラブ",   handedness: :right, favorite_shot: "カットドロップ",       bio: "多彩なショットで相手を翻弄するテクニシャン。",     background_theme: "default",stats: [65, 60, 95, 72, 68, 75] },
+    { email: "mamoru@example.com",   name: "あまぎ まもる",     player_type: :defense,   club: "守護クラブ",             handedness: :right, favorite_shot: "ロブ",                 bio: "どんな攻撃も拾いきる鉄壁のディフェンス。",         background_theme: "night",  stats: [50, 96, 60, 65, 90, 80] },
+    { email: "bannou@example.com",   name: "さくらば ばんのう", player_type: :allround,  club: "桜ヶ丘バドミントン部",   handedness: :right, favorite_shot: "オールラウンド",       bio: "弱点らしい弱点がない、まさに万能選手。",           background_theme: "gold",   stats: [78, 78, 78, 78, 78, 78] },
+    { email: "ichigeki@example.com", name: "かざま いちげき",   player_type: :attack,    club: "疾風バドミントン部",     handedness: :left,  favorite_shot: "クロススマッシュ",     bio: "一撃で試合の流れを変える攻撃的プレイヤー。",       background_theme: "default",stats: [90, 55, 62, 70, 65, 72] },
+    { email: "idaten@example.com",   name: "つきしま いだてん", player_type: :speed,     club: "青葉バドミントンクラブ", handedness: :right, favorite_shot: "ドライブ",             bio: "韋駄天の名に恥じぬフットワークの持ち主。",         background_theme: "forest", stats: [58, 60, 65, 95, 82, 60] },
+    { email: "teppeki@example.com",  name: "ひむろ てっぺき",   player_type: :defense,   club: "守護クラブ",             handedness: :right, favorite_shot: "ブロック",             bio: "氷のように冷静沈着、崩れない鉄壁の守り。",         background_theme: "night",  stats: [52, 94, 58, 60, 85, 83] },
+    { email: "hana@example.com",     name: "ひなた はな",       player_type: :technique, club: "湖畔クラブ",             handedness: :left,  favorite_shot: "ネットショット",       bio: "華麗な技巧派、コートに咲く一輪の花。",             background_theme: "gold",   stats: [60, 62, 90, 74, 66, 78] }
   ]
 
   players = player_seeds.each_with_index.map do |seed, index|

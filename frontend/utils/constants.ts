@@ -40,6 +40,18 @@ export function backgroundThemeGradient(theme: BackgroundTheme | null | undefine
   return BACKGROUND_THEME_OPTIONS.find((o) => o.value === theme)?.gradient ?? BACKGROUND_THEME_OPTIONS[0].gradient
 }
 
+/**
+ * 能力値 (1-100) を A〜E の5段階に変換する。Aが最上位。
+ * A:81-100 / B:61-80 / C:41-60 / D:21-40 / E:1-20
+ */
+export function statRank(value: number): string {
+  if (value > 80) return 'A'
+  if (value > 60) return 'B'
+  if (value > 40) return 'C'
+  if (value > 20) return 'D'
+  return 'E'
+}
+
 export interface RankTier {
   icon: string
   label: string

@@ -68,9 +68,9 @@ function isMe(p: PlayerListItem) {
             {{ playerTypeIcon(p.player_type) }} {{ playerTypeLabel(p.player_type) }}
           </p>
           <p class="mt-0.5 flex gap-2 text-xs" :class="p.rank_position <= 3 ? 'text-forest-700' : 'text-forest-500'">
-            <span>🔥{{ p.stat_attack }}</span>
-            <span>🛡️{{ p.stat_defense }}</span>
-            <span>🎯{{ p.stat_technique }}</span>
+            <span>⚔️{{ statRank(p.stat_attack) }}</span>
+            <span>🛡️{{ statRank(p.stat_defense) }}</span>
+            <span>⚖️{{ statRank(p.stat_technique) }}</span>
           </p>
         </div>
         <div class="flex gap-1">

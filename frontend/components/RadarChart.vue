@@ -77,7 +77,7 @@ const labelPoints = computed(() => Array.from({ length: 6 }, (_, i) => pointFor(
       class="fill-forest-800 text-[9px] font-semibold"
     >
       <tspan :x="pt[0]" dy="-4">{{ labels[i] }}</tspan>
-      <tspan :x="pt[0]" dy="11" class="fill-gold-600">{{ values[i] }}</tspan>
+      <tspan :x="pt[0]" dy="11" class="fill-gold-600">{{ statRank(values[i]) }}</tspan>
     </text>
   </svg>
 </template>
