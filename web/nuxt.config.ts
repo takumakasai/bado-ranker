@@ -25,4 +25,12 @@ export default defineNuxtConfig({
   typescript: {
     strict: true,
   },
+
+  vite: {
+    server: {
+      watch: {
+        usePolling: true,
+      },
+    },
+  },
 })
