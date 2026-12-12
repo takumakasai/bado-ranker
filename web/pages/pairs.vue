@@ -40,9 +40,9 @@ function winRatePercent(p: PairListItem) {
 }
 
 function medalClass(rank: number) {
-  if (rank === 1) return 'from-gold-300 to-gold-500 border-gold-400'
-  if (rank === 2) return 'from-slate-200 to-slate-400 border-slate-300'
-  if (rank === 3) return 'from-amber-500 to-amber-700 border-amber-500'
+  if (rank === 1) return 'card-rank-1 border-gold-400'
+  if (rank === 2) return 'card-rank-2 border-slate-300'
+  if (rank === 3) return 'card-rank-3 border-amber-500'
   return ''
 }
 </script>
@@ -56,8 +56,8 @@ function medalClass(rank: number) {
       <li
         v-for="p in pairs"
         :key="p.id"
-        class="card flex animate-fade-in items-center gap-3 px-4 py-3"
-        :class="p.rank_position <= 3 && 'border-2 bg-gradient-to-r ' + medalClass(p.rank_position)"
+        class="card flex animate-fade-in items-center gap-3 px-4 py-3 shadow-lg shadow-black/15 transition-transform hover:-translate-y-0.5 hover:shadow-xl"
+        :class="p.rank_position <= 3 && 'border-2 ' + medalClass(p.rank_position)"
       >
         <RankIcon :rank-position="p.rank_position" size="lg" />
         <div class="flex-1">
@@ -70,7 +70,7 @@ function medalClass(rank: number) {
           ⚔️ 挑戦
         </button>
       </li>
-      <p v-if="!pairs.length" class="py-8 text-center text-white/60">ペアがいません</p>
+      <p v-if="!pairs.length" class="py-8 text-center text-forest-400">ペアがいません</p>
     </ul>
 
     <ChallengeModal

@@ -16,10 +16,10 @@ function isActive(to: string) {
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-gradient-to-b from-forest-950 via-forest-900 to-forest-950 text-white">
-    <header class="sticky top-0 z-30 flex items-center justify-between border-b border-gold-500/30 bg-forest-950/90 px-4 py-3 backdrop-blur">
+  <div class="flex min-h-screen flex-col bg-cyan-100 text-forest-900">
+    <header class="sticky top-0 z-30 flex items-center justify-between bg-blue-700 px-4 py-3 shadow-lg shadow-black/20 backdrop-blur">
       <NuxtLink to="/" class="flex items-center gap-2 text-lg font-bold tracking-wide">
-        <span class="text-2xl">🏸</span>
+        <img src="/images/logo.png" alt="BadoRanker" class="h-8 w-8 rounded-full object-cover" />
         <span class="bg-gradient-to-r from-gold-300 to-gold-500 bg-clip-text text-transparent">BadoRanker</span>
       </NuxtLink>
       <div class="flex items-center gap-3">
@@ -39,7 +39,7 @@ function isActive(to: string) {
       <slot />
     </main>
 
-    <nav class="fixed inset-x-0 bottom-0 z-30 border-t border-gold-500/30 bg-forest-950/95 backdrop-blur">
+    <nav class="fixed inset-x-0 bottom-0 z-30 bg-blue-700 shadow-[0_-4px_12px_rgba(0,0,0,0.25)] backdrop-blur">
       <ul class="mx-auto flex max-w-3xl">
         <li v-for="tab in tabs" :key="tab.to" class="flex-1">
           <NuxtLink

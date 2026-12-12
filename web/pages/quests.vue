@@ -115,7 +115,7 @@ function statusLabel(status: Quest['my_submission_status']) {
           <button v-else class="btn-primary text-sm" @click="openSubmit(q)">提出する</button>
         </div>
       </div>
-      <p v-if="!quests.length" class="py-8 text-center text-white/60">クエストがありません</p>
+      <p v-if="!quests.length" class="py-8 text-center text-forest-400">クエストがありません</p>
     </div>
 
     <div v-else class="space-y-3">
@@ -132,7 +132,7 @@ function statusLabel(status: Quest['my_submission_status']) {
           <button class="btn-danger text-sm" @click="reject(s)">却下</button>
         </div>
       </div>
-      <p v-if="!reviewable.length" class="py-8 text-center text-white/60">承認待ちの提出はありません</p>
+      <p v-if="!reviewable.length" class="py-8 text-center text-forest-400">承認待ちの提出はありません</p>
     </div>
 
     <div v-if="showSubmitModal && submitTarget" class="fixed inset-0 z-50 animate-fade-in overflow-y-auto bg-black/60">

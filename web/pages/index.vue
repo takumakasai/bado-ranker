@@ -31,9 +31,9 @@ function onChallengeSubmitted() {
 }
 
 function medalClass(rank: number) {
-  if (rank === 1) return 'from-gold-300 to-gold-500 border-gold-400'
-  if (rank === 2) return 'from-slate-200 to-slate-400 border-slate-300'
-  if (rank === 3) return 'from-amber-500 to-amber-700 border-amber-500'
+  if (rank === 1) return 'card-rank-1 border-gold-400'
+  if (rank === 2) return 'card-rank-2 border-slate-300'
+  if (rank === 3) return 'card-rank-3 border-amber-500'
   return ''
 }
 
@@ -51,10 +51,10 @@ function isMe(p: PlayerListItem) {
       <li
         v-for="p in players"
         :key="p.id"
-        class="card flex animate-fade-in cursor-pointer items-center gap-3 px-4 py-3 transition-transform hover:-translate-y-0.5 hover:shadow-lg"
+        class="card flex animate-fade-in cursor-pointer items-center gap-3 px-4 py-3 shadow-lg shadow-black/15 transition-transform hover:-translate-y-0.5 hover:shadow-xl"
         :class="[
-          p.rank_position <= 3 && 'border-2 bg-gradient-to-r ' + medalClass(p.rank_position),
-          isMe(p) && 'ring-4 ring-sky-400 ring-offset-2 ring-offset-forest-950',
+          p.rank_position <= 3 && 'border-2 ' + medalClass(p.rank_position),
+          isMe(p) && 'ring-4 ring-sky-400 ring-offset-2 ring-offset-cyan-100',
         ]"
         @click="navigateTo(`/players/${p.id}`)"
       >
@@ -84,7 +84,7 @@ function isMe(p: PlayerListItem) {
           ⚔️ 挑戦
         </button>
       </li>
-      <p v-if="!players.length" class="py-8 text-center text-white/60">プレイヤーがいません</p>
+      <p v-if="!players.length" class="py-8 text-center text-forest-400">プレイヤーがいません</p>
     </ul>
 
     <ChallengeModal

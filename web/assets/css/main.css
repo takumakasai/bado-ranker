@@ -10,13 +10,32 @@
   }
 
   body {
-    @apply bg-forest-950 text-forest-900 antialiased;
+    @apply bg-cyan-100 text-forest-900 antialiased;
   }
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl bg-white p-4 shadow-md shadow-black/10;
+    @apply rounded-2xl bg-white bg-cover bg-center p-4 shadow-md shadow-black/10;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.82)), url('/images/paper.png');
+  }
+
+  .card-rank-1 {
+    @apply bg-cover bg-center;
+    background-image: linear-gradient(to right, rgba(239, 203, 92, 0.55), rgba(212, 175, 55, 0.55)),
+      linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('/images/paper.png');
+  }
+
+  .card-rank-2 {
+    @apply bg-cover bg-center;
+    background-image: linear-gradient(to right, rgba(203, 213, 225, 0.72), rgba(100, 116, 139, 0.72)),
+      linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('/images/paper.png');
+  }
+
+  .card-rank-3 {
+    @apply bg-cover bg-center;
+    background-image: linear-gradient(to right, rgba(245, 158, 11, 0.55), rgba(146, 64, 14, 0.55)),
+      linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('/images/paper.png');
   }
 
   .input {
@@ -48,7 +67,7 @@
   }
 
   .page-title {
-    @apply mb-4 text-xl font-bold text-white drop-shadow;
+    @apply mb-4 text-xl font-bold text-forest-900;
   }
 
   .section-title {
@@ -56,11 +75,11 @@
   }
 
   .tab-btn {
-    @apply rounded-full border border-white/20 px-4 py-1.5 text-sm text-white/70 transition-colors hover:text-white;
+    @apply rounded-full border border-forest-200 px-4 py-1.5 text-sm text-forest-500 transition-colors hover:text-forest-900;
   }
 
   .tab-btn-active {
-    @apply border-gold-400 bg-gold-500/20 text-gold-300;
+    @apply border-gold-500 bg-gold-100 text-gold-700;
   }
 
   .admin-table {
