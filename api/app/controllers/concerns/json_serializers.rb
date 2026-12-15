@@ -52,6 +52,7 @@ module JsonSerializers
       stat_attack: player.stat_attack,
       stat_defense: player.stat_defense,
       stat_technique: player.stat_technique,
+      stat_mental: player.stat_mental,
       featured_badges: featured_badges_json(player)
     }
   end

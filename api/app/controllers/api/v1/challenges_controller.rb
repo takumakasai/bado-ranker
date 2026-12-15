@@ -1,7 +1,7 @@
 module Api
   module V1
     class ChallengesController < ApplicationController
-      before_action :set_challenge, only: [:accept, :reject, :report_result, :confirm_result, :deny_result, :acknowledge]
+      before_action :set_challenge, only: [:accept, :reject, :report_result, :confirm_result, :deny_result, :acknowledge, :cancel]
 
       # GET /api/v1/challenges/mine
       def mine
@@ -113,6 +113,14 @@ module Api
         authorize_challenger!
         ensure_status!(:rejected)
         @challenge.update!(challenger_acknowledged: true)
+        head :no_content
+      end
+
+      # PATCH /api/v1/challenges/:id/cancel
+      def cancel
+        authorize_challenger!
+        ensure_status!(:invited)
+        @challenge.destroy!
         head :no_content
       end
 

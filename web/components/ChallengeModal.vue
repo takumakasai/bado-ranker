@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { MatchType } from '~/types'
+import type { MatchType, PlayerListItem } from '~/types'
 
 const props = defineProps<{
   matchType: MatchType
-  challengerId: number
-  opponent: { id: number; name: string }
+  challenger: PlayerListItem
+  opponent: PlayerListItem
 }>()
 
 const emit = defineEmits<{ close: []; submitted: [] }>()
@@ -12,6 +12,7 @@ const emit = defineEmits<{ close: []; submitted: [] }>()
 const api = useApi()
 const { refresh } = useChallengeNotifications()
 const submitting = ref(false)
+const submitted = ref(false)
 const errorMessages = ref<string[]>([])
 
 async function sendChallenge() {
@@ -20,25 +21,51 @@ async function sendChallenge() {
   try {
     await api.post('/challenges', {
       match_type: props.matchType,
-      challenger_id: props.challengerId,
+      challenger_id: props.challenger.id,
       defender_id: props.opponent.id,
     })
     await refresh()
-    emit('submitted')
+    submitted.value = true
   } catch (e: any) {
     errorMessages.value = e?.response?.data?.errors ?? ['挑戦の送信に失敗しました']
   } finally {
     submitting.value = false
   }
 }
+
+function closeAfterSubmit() {
+  emit('submitted')
+}
 </script>
 
 <template>
   <div class="fixed inset-0 z-50 animate-fade-in overflow-y-auto bg-black/60">
     <div class="flex min-h-full items-center justify-center px-4 py-8" @click.self="emit('close')">
-    <div class="card w-full max-w-sm animate-pop p-6">
-      <h3 class="mb-2 text-lg font-bold text-forest-900">⚔️ チャレンジ確認</h3>
-      <p class="mb-4 text-sm text-forest-600">{{ opponent.name }} さんに挑戦を申し込みます。よろしいですか？</p>
+    <div v-if="submitted" class="card w-full max-w-xl animate-pop p-6">
+      <h3 class="text-outline mb-2 text-lg font-bold text-forest-900">⚔️ 挑戦を申し込みました</h3>
+      <p class="mb-4 text-sm text-forest-600">{{ opponent.name }} さんの承認をお待ちください。</p>
+      <button class="btn-primary w-full" @click="closeAfterSubmit">閉じる</button>
+    </div>
+    <div v-else class="card w-full max-w-xl animate-pop p-6">
+      <h3 class="text-outline mb-4 text-center text-lg font-bold text-forest-900">⚔️ チャレンジ確認</h3>
+
+      <div class="space-y-1">
+        <PlayerRankCard :player="opponent" border-class="!border-gold-400" />
+
+        <div class="relative flex items-center justify-center py-1">
+          <div class="h-px flex-1 bg-forest-200" />
+          <span
+            class="mx-3 shrink-0 rounded-full border-2 border-red-800 bg-red-600 px-4 py-1 text-sm font-extrabold text-white shadow-md"
+          >
+            VS
+          </span>
+          <div class="h-px flex-1 bg-forest-200" />
+        </div>
+
+        <PlayerRankCard :player="challenger" is-me :highlight-ring="false" border-class="!border-sky-400" />
+      </div>
+
+      <p class="my-4 text-center text-sm text-forest-600">{{ opponent.name }} さんに挑戦を申し込みます。よろしいですか？</p>
 
       <ul v-if="errorMessages.length" class="mb-3 space-y-0.5 text-sm text-red-600">
         <li v-for="msg in errorMessages" :key="msg">・{{ msg }}</li>

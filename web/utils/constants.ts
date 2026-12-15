@@ -7,12 +7,9 @@ export interface PlayerTypeOption {
 }
 
 export const PLAYER_TYPE_OPTIONS: PlayerTypeOption[] = [
-  { value: 'attack', label: '攻撃型', icon: '🔥' },
-  { value: 'defense', label: '守備型', icon: '🛡️' },
-  { value: 'control', label: '展開型', icon: '🧭' },
-  { value: 'technique', label: '技巧型', icon: '🎯' },
-  { value: 'speed', label: '俊敏型', icon: '💨' },
-  { value: 'allround', label: '万能型', icon: '⭐' },
+  { value: 'attack', label: '攻撃型', icon: '/images/player-types/attack.png' },
+  { value: 'defense', label: 'レシーブ型', icon: '/images/player-types/receive.png' },
+  { value: 'allround', label: 'オールラウンド型', icon: '/images/player-types/allround.png' },
 ]
 
 export function playerTypeLabel(type: PlayerType): string {
@@ -20,7 +17,7 @@ export function playerTypeLabel(type: PlayerType): string {
 }
 
 export function playerTypeIcon(type: PlayerType): string {
-  return PLAYER_TYPE_OPTIONS.find((o) => o.value === type)?.icon ?? '❓'
+  return PLAYER_TYPE_OPTIONS.find((o) => o.value === type)?.icon ?? ''
 }
 
 export interface BackgroundThemeOption {

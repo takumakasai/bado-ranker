@@ -126,6 +126,32 @@ RSpec.describe "Api::V1::Challenges", type: :request do
       patch "/api/v1/challenges/#{challenge.id}/report_result", params: { challenger_won: true }, headers: challenger_headers
       expect(response).to have_http_status(:unprocessable_entity)
     end
+
+    it "挑戦者は招待状態のチャレンジを取り消せる" do
+      patch "/api/v1/challenges/#{challenge.id}/cancel", headers: challenger_headers
+      expect(response).to have_http_status(:no_content)
+      expect(Challenge.exists?(challenge.id)).to eq(false)
+    end
+
+    it "取消後は再度チャレンジを送れる" do
+      patch "/api/v1/challenges/#{challenge.id}/cancel", headers: challenger_headers
+
+      post "/api/v1/challenges", params: {
+        match_type: "singles", challenger_id: challenger.id, defender_id: top.id
+      }, headers: challenger_headers
+      expect(response).to have_http_status(:created)
+    end
+
+    it "対戦相手はチャレンジを取り消せない (403)" do
+      patch "/api/v1/challenges/#{challenge.id}/cancel", headers: defender_headers
+      expect(response).to have_http_status(:forbidden)
+    end
+
+    it "承諾済みのチャレンジは取り消せない (422)" do
+      patch "/api/v1/challenges/#{challenge.id}/accept", headers: defender_headers
+      patch "/api/v1/challenges/#{challenge.id}/cancel", headers: challenger_headers
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
   end
 
   describe "GET /api/v1/challenges/mine" do

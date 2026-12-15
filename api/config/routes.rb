@@ -25,6 +25,7 @@ Rails.application.routes.draw do
           patch :confirm_result
           patch :deny_result
           patch :acknowledge
+          patch :cancel
         end
       end
       resources :matches, only: [:index]

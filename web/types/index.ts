@@ -60,9 +60,11 @@ export interface PlayerListItem {
   name: string
   rank_position: number
   player_type: PlayerType
+  photo_url: string | null
   stat_attack: number
   stat_defense: number
   stat_technique: number
+  stat_mental: number
   featured_badges: FeaturedBadge[]
 }
 

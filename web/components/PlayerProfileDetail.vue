@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // profile.vue（自分自身）と players/[id].vue（他プレイヤー閲覧）で共有するプロフィール表示コンポーネント
-import type { PlayerDetail } from '~/types'
+import type { PlayerBadge, PlayerDetail, PlayerListItem } from '~/types'
 
 const props = defineProps<{ playerId: number }>()
 
@@ -13,6 +13,32 @@ const loadError = ref<string | null>(null)
 const showEditModal = ref(false)
 
 const isOwnProfile = computed(() => authStore.player?.id === props.playerId)
+
+const SHOW_PAIR_COMPATIBILITY = false
+const SHOW_MATCH_HISTORY = false
+
+function hasFeaturedPosition(b: PlayerBadge): b is PlayerBadge & { featured_position: number } {
+  return b.featured_position !== null
+}
+
+// ランキング画面のカード(PlayerRankCard)をそのまま使うための PlayerListItem 変換
+const rankCardPlayer = computed<PlayerListItem | null>(() => {
+  if (!player.value) return null
+  return {
+    id: player.value.id,
+    name: player.value.name,
+    rank_position: player.value.rank_position,
+    player_type: player.value.player_type,
+    photo_url: player.value.photo_url,
+    stat_attack: player.value.stat_attack,
+    stat_defense: player.value.stat_defense,
+    stat_technique: player.value.stat_technique,
+    stat_mental: player.value.stat_mental,
+    featured_badges: [...player.value.badges]
+      .filter(hasFeaturedPosition)
+      .sort((a, b) => a.featured_position - b.featured_position),
+  }
+})
 
 async function load() {
   loading.value = true
@@ -42,7 +68,7 @@ function onUpdated(updated: PlayerDetail) {
   <div v-if="loading" class="py-12 text-center text-forest-700">読み込み中...</div>
   <div v-else-if="loadError || !player" class="py-12 text-center text-red-600">{{ loadError }}</div>
   <div v-else class="space-y-6">
-    <PlayerCard :player="player" />
+    <PlayerRankCard v-if="rankCardPlayer" :player="rankCardPlayer" :is-me="isOwnProfile" />
 
     <div v-if="isOwnProfile" class="flex justify-end">
       <button class="btn-gold" @click="showEditModal = true">✏️ プロフィール編集</button>
@@ -76,7 +102,7 @@ function onUpdated(updated: PlayerDetail) {
       />
     </AppCard>
 
-    <AppCard v-if="player.pair_compatibilities?.length">
+    <AppCard v-if="SHOW_PAIR_COMPATIBILITY && player.pair_compatibilities?.length">
       <h3 class="section-title">ペア相性 TOP3</h3>
       <ul class="space-y-2">
         <li
@@ -90,7 +116,7 @@ function onUpdated(updated: PlayerDetail) {
       </ul>
     </AppCard>
 
-    <AppCard>
+    <AppCard v-if="SHOW_MATCH_HISTORY">
       <h3 class="section-title">試合履歴</h3>
       <ul v-if="player.recent_matches?.length" class="divide-y divide-forest-100">
         <li v-for="m in player.recent_matches" :key="m.id" class="flex items-center justify-between py-2 text-sm">

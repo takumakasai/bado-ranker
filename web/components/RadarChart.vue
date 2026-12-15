@@ -11,7 +11,7 @@ const props = defineProps<{
   }
 }>()
 
-const labels = ['攻撃', '守備', '技巧', '俊敏', 'スタミナ', 'メンタル']
+const labels = ['攻撃', 'レシーブ', 'スピード', '安定性', 'スタミナ', 'テクニック']
 
 const size = 200
 const center = size / 2
@@ -26,11 +26,42 @@ function pointFor(index: number, ratio: number): [number, number] {
 const values = computed(() => [
   props.stats.attack,
   props.stats.defense,
-  props.stats.technique,
   props.stats.speed,
-  props.stats.stamina,
   props.stats.mental,
+  props.stats.stamina,
+  props.stats.technique,
 ])
+
+const ranks = computed(() => values.value.map((v) => statRank(v)))
+
+// ランキング画面のプレイヤーカード(statColorClass)に合わせた色
+function statRankColor(rank: string) {
+  if (rank === 'A') return '#dc2626'
+  if (rank === 'B') return '#16a34a'
+  if (rank === 'C') return '#2563eb'
+  return '#38915c'
+}
+
+function statColorClass(rank: string) {
+  if (rank === 'A') return 'text-red-600'
+  if (rank === 'B') return 'text-green-600'
+  if (rank === 'C') return 'text-blue-600'
+  return 'text-forest-500'
+}
+
+function blockColorClass(rank: string) {
+  if (rank === 'A') return 'bg-red-600'
+  if (rank === 'B') return 'bg-green-600'
+  if (rank === 'C') return 'bg-blue-600'
+  return 'bg-forest-500'
+}
+
+// 能力値 (1-100) を3段階のブロック数に変換する
+function tierCount(value: number) {
+  if (value >= 67) return 3
+  if (value >= 34) return 2
+  return 1
+}
 
 const dataPoints = computed(() =>
   values.value.map((v, i) => pointFor(i, Math.max(0, Math.min(100, v)) / 100).join(',')).join(' ')
@@ -47,6 +78,7 @@ const labelPoints = computed(() => Array.from({ length: 6 }, (_, i) => pointFor(
 </script>
 
 <template>
+  <div>
   <svg :viewBox="`-8 -14 ${size + 16} ${size + 28}`" class="mx-auto w-full max-w-xs">
     <polygon
       v-for="(poly, i) in gridPolygons"
@@ -77,7 +109,35 @@ const labelPoints = computed(() => Array.from({ length: 6 }, (_, i) => pointFor(
       class="fill-forest-800 text-[9px] font-semibold"
     >
       <tspan :x="pt[0]" dy="-4">{{ labels[i] }}</tspan>
-      <tspan :x="pt[0]" dy="11" class="fill-gold-600">{{ statRank(values[i]) }}</tspan>
+      <tspan
+        :x="pt[0]"
+        dy="11"
+        :fill="statRankColor(ranks[i])"
+        stroke="#ffffff"
+        stroke-width="3"
+        paint-order="stroke"
+        class="font-extrabold"
+      >
+        {{ ranks[i] }}
+      </tspan>
     </text>
   </svg>
+
+  <div class="mx-auto mt-4 w-full max-w-xs space-y-2">
+    <div v-for="(label, i) in labels" :key="label" class="flex items-center gap-2">
+      <span class="w-14 shrink-0 text-xs font-semibold text-forest-700">{{ label }}</span>
+      <div class="flex flex-1 gap-1">
+        <div
+          v-for="block in 3"
+          :key="block"
+          class="h-3 flex-1 rounded-sm border border-black/10"
+          :class="block <= tierCount(values[i]) ? blockColorClass(ranks[i]) : 'bg-forest-100'"
+        />
+      </div>
+      <span class="text-outline w-4 shrink-0 text-right text-sm font-extrabold" :class="statColorClass(ranks[i])">
+        {{ ranks[i] }}
+      </span>
+    </div>
+  </div>
+  </div>
 </template>

@@ -16,7 +16,10 @@ function isActive(to: string) {
 </script>
 
 <template>
-  <div class="flex min-h-screen flex-col bg-cyan-100 text-forest-900">
+  <div
+    class="flex min-h-screen flex-col bg-cyan-100 bg-cover bg-center bg-fixed text-forest-900"
+    style="background-image: url('/images/background.jpg')"
+  >
     <header class="sticky top-0 z-30 flex items-center justify-between bg-blue-700 px-4 py-3 shadow-lg shadow-black/20 backdrop-blur">
       <NuxtLink to="/" class="flex items-center gap-2 text-lg font-bold tracking-wide">
         <img src="/images/logo.png" alt="BadoRanker" class="h-8 w-8 rounded-full object-cover" />

@@ -58,7 +58,7 @@ async function onSubmit() {
             :class="playerType === t.value ? 'border-gold-500 bg-gold-50 text-gold-700' : 'border-forest-200 text-forest-600'"
             @click="playerType = t.value"
           >
-            <div class="text-lg">{{ t.icon }}</div>
+            <img :src="t.icon" class="mx-auto h-8 w-8 object-contain" />
             {{ t.label }}
           </button>
         </div>

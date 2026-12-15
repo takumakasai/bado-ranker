@@ -21,7 +21,7 @@ const sizeClass = computed(
     :class="[
       sizeClass,
       acquired
-        ? 'border-gold-400 bg-gradient-to-br from-gold-200 to-gold-400 shadow-md shadow-gold-500/40 hover:scale-110'
+        ? 'border-gold-400 bg-gradient-to-br from-gold-200 to-gold-400 shadow-lg shadow-black/40 hover:scale-110'
         : 'grayscale border-white/20 bg-white/5 opacity-40 hover:opacity-60',
     ]"
     :title="badge.name"
