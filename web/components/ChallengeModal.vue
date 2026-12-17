@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import type { MatchType, PlayerListItem } from '~/types'
 
+type SimpleParticipant = { id: number; name: string }
+
 const props = defineProps<{
   matchType: MatchType
-  challenger: PlayerListItem
-  opponent: PlayerListItem
+  challenger: PlayerListItem | SimpleParticipant
+  opponent: PlayerListItem | SimpleParticipant
 }>()
+
+// ダブルス(ペア)の挑戦はランキングカードの情報を持たないため、シングルスのみリッチカードで表示する
+function isPlayerListItem(p: PlayerListItem | SimpleParticipant): p is PlayerListItem {
+  return 'player_type' in p
+}
 
 const emit = defineEmits<{ close: []; submitted: [] }>()
 
@@ -50,7 +57,10 @@ function closeAfterSubmit() {
       <h3 class="text-outline mb-4 text-center text-lg font-bold text-forest-900">⚔️ チャレンジ確認</h3>
 
       <div class="space-y-1">
-        <PlayerRankCard :player="opponent" border-class="!border-gold-400" />
+        <PlayerRankCard v-if="isPlayerListItem(opponent)" :player="opponent" border-class="!border-gold-400" />
+        <div v-else class="card flex items-center border-2 border-gold-400 px-4 py-3 shadow-sm">
+          <span class="font-bold text-forest-900">{{ opponent.name }}</span>
+        </div>
 
         <div class="relative flex items-center justify-center py-1">
           <div class="h-px flex-1 bg-forest-200" />
@@ -62,7 +72,16 @@ function closeAfterSubmit() {
           <div class="h-px flex-1 bg-forest-200" />
         </div>
 
-        <PlayerRankCard :player="challenger" is-me :highlight-ring="false" border-class="!border-sky-400" />
+        <PlayerRankCard
+          v-if="isPlayerListItem(challenger)"
+          :player="challenger"
+          is-me
+          :highlight-ring="false"
+          border-class="!border-sky-400"
+        />
+        <div v-else class="card flex items-center border-2 border-sky-400 px-4 py-3 shadow-sm">
+          <span class="font-bold text-forest-900">{{ challenger.name }}</span>
+        </div>
       </div>
 
       <p class="my-4 text-center text-sm text-forest-600">{{ opponent.name }} さんに挑戦を申し込みます。よろしいですか？</p>

@@ -76,7 +76,7 @@ function medalClass(rank: number) {
     <ChallengeModal
       v-if="showChallenge && challengeTarget && myPair"
       match-type="doubles"
-      :challenger-id="myPair.id"
+      :challenger="{ id: myPair.id, name: myPair.members.map((m) => m.name).join(' & ') }"
       :opponent="{ id: challengeTarget.id, name: challengeTarget.members.map((m) => m.name).join(' & ') }"
       @close="showChallenge = false"
       @submitted="onChallengeSubmitted"

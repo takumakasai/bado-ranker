@@ -12,8 +12,9 @@ class Player < ApplicationRecord
   has_many :reviewed_quest_submissions, class_name: "QuestSubmission", foreign_key: :reviewer_id,
                                          inverse_of: :reviewer, dependent: :nullify
 
-  enum player_type: { attack: 0, defense: 1, control: 2, technique: 3, speed: 4, allround: 5 }
+  enum player_type: { attack: 0, defense: 1, allround: 5 }
   enum handedness: { right: 0, left: 1 }
+  enum gender: { male: 0, female: 1 }
 
   validates :name, presence: true
   validates :rank_position, presence: true, uniqueness: true,
@@ -22,9 +23,13 @@ class Player < ApplicationRecord
 
   STAT_COLUMNS.each do |column|
     validates column, numericality: {
-      only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 100
+      only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 5
     }
   end
+
+  validates :smash_speed, numericality: {
+    only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 10
+  }
 
   # 本人が設定した代表バッジ (最大3件、featured_position順)
   def featured_badges

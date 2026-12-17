@@ -1,17 +1,23 @@
 <script setup lang="ts">
 // 外部ライブラリ不使用のSVG手書き6角形レーダーチャート
-const props = defineProps<{
-  stats: {
-    attack: number
-    defense: number
-    technique: number
-    speed: number
-    stamina: number
-    mental: number
-  }
-}>()
+const props = withDefaults(
+  defineProps<{
+    stats: {
+      attack: number
+      defense: number
+      technique: number
+      speed: number
+      stamina: number
+      mental: number
+    }
+    showRadar?: boolean
+  }>(),
+  { showRadar: true }
+)
 
 const labels = ['攻撃', 'レシーブ', 'スピード', '安定性', 'スタミナ', 'テクニック']
+// ランキング画面のプレイヤーカードと同じアイコン(攻撃/レシーブ/スピード/安定性)。カードに無いスタミナ・テクニックは追加。
+const icons = ['mdi-sword', 'mdi-shield', 'mdi-shoe-sneaker', 'mdi-scale-balance', 'mdi-heart-pulse', 'mdi-target']
 
 const size = 200
 const center = size / 2
@@ -56,15 +62,8 @@ function blockColorClass(rank: string) {
   return 'bg-forest-500'
 }
 
-// 能力値 (1-100) を3段階のブロック数に変換する
-function tierCount(value: number) {
-  if (value >= 67) return 3
-  if (value >= 34) return 2
-  return 1
-}
-
 const dataPoints = computed(() =>
-  values.value.map((v, i) => pointFor(i, Math.max(0, Math.min(100, v)) / 100).join(',')).join(' ')
+  values.value.map((v, i) => pointFor(i, Math.max(0, Math.min(5, v)) / 5).join(',')).join(' ')
 )
 
 const gridLevels = [0.25, 0.5, 0.75, 1]
@@ -79,7 +78,27 @@ const labelPoints = computed(() => Array.from({ length: 6 }, (_, i) => pointFor(
 
 <template>
   <div>
-  <svg :viewBox="`-8 -14 ${size + 16} ${size + 28}`" class="mx-auto w-full max-w-xs">
+  <div class="w-full max-w-xs space-y-2 rounded-lg border border-black/10 bg-white/70 p-3 shadow-sm">
+    <div v-for="(label, i) in labels" :key="label" class="flex items-center gap-2">
+      <span class="flex w-20 shrink-0 items-center gap-1 text-xs font-semibold text-forest-700">
+        <i class="mdi text-sm" :class="icons[i]" />
+        {{ label }}
+      </span>
+      <div class="flex flex-1 gap-1">
+        <div
+          v-for="block in 5"
+          :key="block"
+          class="h-3 flex-1 rounded-sm border border-black/10"
+          :class="block <= values[i] ? blockColorClass(ranks[i]) : 'bg-forest-100'"
+        />
+      </div>
+      <span class="text-outline w-4 shrink-0 text-right text-sm font-extrabold" :class="statColorClass(ranks[i])">
+        {{ ranks[i] }}
+      </span>
+    </div>
+  </div>
+
+  <svg v-if="showRadar" :viewBox="`-8 -14 ${size + 16} ${size + 28}`" class="mt-4 w-full max-w-xs">
     <polygon
       v-for="(poly, i) in gridPolygons"
       :key="'grid-' + i"
@@ -122,22 +141,5 @@ const labelPoints = computed(() => Array.from({ length: 6 }, (_, i) => pointFor(
       </tspan>
     </text>
   </svg>
-
-  <div class="mx-auto mt-4 w-full max-w-xs space-y-2">
-    <div v-for="(label, i) in labels" :key="label" class="flex items-center gap-2">
-      <span class="w-14 shrink-0 text-xs font-semibold text-forest-700">{{ label }}</span>
-      <div class="flex flex-1 gap-1">
-        <div
-          v-for="block in 3"
-          :key="block"
-          class="h-3 flex-1 rounded-sm border border-black/10"
-          :class="block <= tierCount(values[i]) ? blockColorClass(ranks[i]) : 'bg-forest-100'"
-        />
-      </div>
-      <span class="text-outline w-4 shrink-0 text-right text-sm font-extrabold" :class="statColorClass(ranks[i])">
-        {{ ranks[i] }}
-      </span>
-    </div>
-  </div>
   </div>
 </template>

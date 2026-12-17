@@ -1,11 +1,14 @@
 // BadoRanker API契約に対応する型定義 (docs/DESIGN.md 準拠)
 
-export type PlayerType = 'attack' | 'defense' | 'control' | 'technique' | 'speed' | 'allround'
+export type PlayerType = 'attack' | 'defense' | 'allround'
 
 export type BackgroundTheme = 'default' | 'forest' | 'gold' | 'night'
 
 /** 0: 右利き, 1: 左利き */
 export type Handedness = 0 | 1
+
+/** 0: 男性, 1: 女性 */
+export type Gender = 0 | 1
 
 export type UserRole = 'player' | 'admin'
 
@@ -44,7 +47,10 @@ export interface Player {
   photo_url: string | null
   club: string | null
   handedness: Handedness
+  gender: Gender
   favorite_shot: string | null
+  /** スマッシュの速さ (1〜10の10段階評価) */
+  smash_speed: number
   bio: string | null
   background_theme: BackgroundTheme
   stat_attack: number
@@ -63,7 +69,7 @@ export interface PlayerListItem {
   photo_url: string | null
   stat_attack: number
   stat_defense: number
-  stat_technique: number
+  stat_speed: number
   stat_mental: number
   featured_badges: FeaturedBadge[]
 }

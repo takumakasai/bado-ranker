@@ -38,14 +38,13 @@ export function backgroundThemeGradient(theme: BackgroundTheme | null | undefine
 }
 
 /**
- * 能力値 (1-100) を A〜E の5段階に変換する。Aが最上位。
- * A:81-100 / B:61-80 / C:41-60 / D:21-40 / E:1-20
+ * 能力値 (1-5の5段階評価) を A〜E に変換する。5=A が最上位、1=E が最下位。
  */
 export function statRank(value: number): string {
-  if (value > 80) return 'A'
-  if (value > 60) return 'B'
-  if (value > 40) return 'C'
-  if (value > 20) return 'D'
+  if (value >= 5) return 'A'
+  if (value === 4) return 'B'
+  if (value === 3) return 'C'
+  if (value === 2) return 'D'
   return 'E'
 }
 

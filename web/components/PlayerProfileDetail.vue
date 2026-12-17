@@ -16,6 +16,8 @@ const isOwnProfile = computed(() => authStore.player?.id === props.playerId)
 
 const SHOW_PAIR_COMPATIBILITY = false
 const SHOW_MATCH_HISTORY = false
+const SHOW_RADAR_CHART = false
+const SHOW_HANDEDNESS = false
 
 function hasFeaturedPosition(b: PlayerBadge): b is PlayerBadge & { featured_position: number } {
   return b.featured_position !== null
@@ -32,7 +34,7 @@ const rankCardPlayer = computed<PlayerListItem | null>(() => {
     photo_url: player.value.photo_url,
     stat_attack: player.value.stat_attack,
     stat_defense: player.value.stat_defense,
-    stat_technique: player.value.stat_technique,
+    stat_speed: player.value.stat_speed,
     stat_mental: player.value.stat_mental,
     featured_badges: [...player.value.badges]
       .filter(hasFeaturedPosition)
@@ -68,28 +70,62 @@ function onUpdated(updated: PlayerDetail) {
   <div v-if="loading" class="py-12 text-center text-forest-700">読み込み中...</div>
   <div v-else-if="loadError || !player" class="py-12 text-center text-red-600">{{ loadError }}</div>
   <div v-else class="space-y-6">
-    <PlayerRankCard v-if="rankCardPlayer" :player="rankCardPlayer" :is-me="isOwnProfile" />
-
-    <div v-if="isOwnProfile" class="flex justify-end">
-      <button class="btn-gold" @click="showEditModal = true">✏️ プロフィール編集</button>
-    </div>
-
     <AppCard>
       <h3 class="section-title">基本情報</h3>
-      <dl class="grid grid-cols-2 gap-y-2 text-sm">
-        <dt class="text-forest-500">所属クラブ</dt>
-        <dd class="text-forest-900">{{ player.club || '未設定' }}</dd>
-        <dt class="text-forest-500">利き手</dt>
-        <dd class="text-forest-900">{{ player.handedness === 1 ? '左利き' : '右利き' }}</dd>
-        <dt class="text-forest-500">得意ショット</dt>
-        <dd class="text-forest-900">{{ player.favorite_shot || '未設定' }}</dd>
-        <dt class="col-span-2 text-forest-500">自己紹介</dt>
-        <dd class="col-span-2 whitespace-pre-wrap text-forest-900">{{ player.bio || '未設定' }}</dd>
-      </dl>
+      <div class="mb-3 flex items-center gap-1">
+        <PlayerRankCard
+          v-if="rankCardPlayer"
+          :player="rankCardPlayer"
+          :is-me="isOwnProfile"
+          :highlight-ring="false"
+          :show-medal-style="false"
+          :show-stats="false"
+          :show-featured-badges="false"
+          :show-card-frame="false"
+          compact-rank
+          class="min-w-0 flex-1"
+        />
+        <div class="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/70 shadow-sm">
+          <span class="text-xs font-bold" :class="player.gender === 1 ? 'text-pink-500' : 'text-sky-500'">
+            {{ player.gender === 1 ? '♀' : '♂' }}
+          </span>
+        </div>
+      </div>
+      <div v-if="SHOW_HANDEDNESS" class="flex items-center gap-1">
+        <div class="w-[60px] shrink-0"></div>
+        <div class="flex min-w-0 flex-1 items-center gap-1 rounded-lg border border-black/10 bg-white/70 px-2 py-1 text-sm text-forest-900 shadow-sm">
+          <i class="mdi mdi-badminton text-base text-forest-500" />
+          {{ player.handedness === 1 ? '左利き' : '右利き' }}
+        </div>
+        <div class="w-[34px] shrink-0"></div>
+      </div>
     </AppCard>
 
     <AppCard>
       <h3 class="section-title">能力値</h3>
+      <div
+        class="mb-3 flex w-fit items-stretch divide-x divide-black/10 rounded-lg border border-black/10 bg-white/70 text-sm shadow-sm"
+      >
+        <span class="px-2 py-1 text-forest-500">得意ショット</span>
+        <span class="px-2 py-1 text-forest-900">{{ player.favorite_shot || '未設定' }}</span>
+      </div>
+      <div class="mb-3 flex items-center gap-2 rounded-lg border border-black/10 bg-white/70 p-3 text-sm shadow-sm">
+        <span class="flex w-20 shrink-0 items-center gap-1 text-xs font-semibold text-forest-700">
+          <i class="mdi mdi-flash text-sm" />
+          スマッシュ
+        </span>
+        <div class="flex flex-1 gap-1">
+          <div
+            v-for="block in 10"
+            :key="block"
+            class="h-3 flex-1 rounded-sm border border-black/10"
+            :class="block <= player.smash_speed ? 'bg-gold-500' : 'bg-forest-100'"
+          />
+        </div>
+        <span class="text-outline w-4 shrink-0 text-right text-sm font-extrabold text-gold-600">
+          {{ player.smash_speed }}
+        </span>
+      </div>
       <RadarChart
         :stats="{
           attack: player.stat_attack,
@@ -99,8 +135,18 @@ function onUpdated(updated: PlayerDetail) {
           stamina: player.stat_stamina,
           mental: player.stat_mental,
         }"
+        :show-radar="SHOW_RADAR_CHART"
+        class="mb-3"
       />
+      <div class="divide-y divide-black/10 rounded-lg border border-black/10 bg-white/70 text-sm shadow-sm">
+        <div class="px-2 py-1 text-forest-500">プレイの特徴</div>
+        <div class="whitespace-pre-wrap px-2 py-1 text-forest-900">{{ player.bio || '未設定' }}</div>
+      </div>
     </AppCard>
+
+    <div v-if="isOwnProfile" class="flex justify-end">
+      <button class="btn-gold" @click="showEditModal = true">✏️ プロフィール編集</button>
+    </div>
 
     <AppCard v-if="SHOW_PAIR_COMPATIBILITY && player.pair_compatibilities?.length">
       <h3 class="section-title">ペア相性 TOP3</h3>
@@ -130,7 +176,7 @@ function onUpdated(updated: PlayerDetail) {
     </AppCard>
 
     <AppCard>
-      <h3 class="section-title">バッジコレクション</h3>
+      <h3 class="section-title">バッジ</h3>
       <div class="flex flex-wrap gap-3">
         <BadgeIcon v-for="b in player.badges" :key="b.id" :badge="b" :acquired="b.acquired" />
       </div>

@@ -51,7 +51,7 @@ module JsonSerializers
       club: player.club,
       stat_attack: player.stat_attack,
       stat_defense: player.stat_defense,
-      stat_technique: player.stat_technique,
+      stat_speed: player.stat_speed,
       stat_mental: player.stat_mental,
       featured_badges: featured_badges_json(player)
     }
@@ -103,7 +103,9 @@ module JsonSerializers
     player_summary_json(player).merge(
       user_id: player.user_id,
       handedness: Player.handednesses[player.handedness], # フロント契約は 0:right 1:left の数値
+      gender: Player.genders[player.gender], # フロント契約は 0:male 1:female の数値
       favorite_shot: player.favorite_shot,
+      smash_speed: player.smash_speed,
       bio: player.bio,
       background_theme: player.background_theme,
       stat_attack: player.stat_attack,

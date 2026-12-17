@@ -25,16 +25,18 @@ function emptyForm() {
     player_type: 'attack' as Player['player_type'],
     club: '',
     handedness: 0 as Player['handedness'],
+    gender: 0 as Player['gender'],
     favorite_shot: '',
     bio: '',
     photo_url: '',
     background_theme: 'default' as Player['background_theme'],
-    stat_attack: 50,
-    stat_defense: 50,
-    stat_technique: 50,
-    stat_speed: 50,
-    stat_stamina: 50,
-    stat_mental: 50,
+    smash_speed: 5,
+    stat_attack: 3,
+    stat_defense: 3,
+    stat_technique: 3,
+    stat_speed: 3,
+    stat_stamina: 3,
+    stat_mental: 3,
   }
 }
 
@@ -53,10 +55,12 @@ function openEdit(p: Player) {
     player_type: p.player_type,
     club: p.club ?? '',
     handedness: p.handedness,
+    gender: p.gender,
     favorite_shot: p.favorite_shot ?? '',
     bio: p.bio ?? '',
     photo_url: p.photo_url ?? '',
     background_theme: p.background_theme,
+    smash_speed: p.smash_speed,
     stat_attack: p.stat_attack,
     stat_defense: p.stat_defense,
     stat_technique: p.stat_technique,
@@ -149,21 +153,32 @@ async function onDelete(p: Player) {
               <option :value="1">左利き</option>
             </select>
           </div>
+          <div>
+            <label class="label">性別</label>
+            <select v-model.number="form.gender" class="input">
+              <option :value="0">男性</option>
+              <option :value="1">女性</option>
+            </select>
+          </div>
           <div class="col-span-2">
             <label class="label">得意ショット</label>
             <input v-model="form.favorite_shot" class="input" />
+          </div>
+          <div class="col-span-2">
+            <label class="label">スマッシュの速さ ({{ form.smash_speed }})</label>
+            <input v-model.number="form.smash_speed" type="range" min="1" max="10" class="w-full accent-gold-500" />
           </div>
           <div class="col-span-2">
             <label class="label">写真URL</label>
             <input v-model="form.photo_url" class="input" />
           </div>
           <div class="col-span-2">
-            <label class="label">自己紹介</label>
+            <label class="label">プレイの特徴</label>
             <textarea v-model="form.bio" rows="2" class="input" />
           </div>
           <div v-for="stat in statFields" :key="stat.key">
             <label class="label">{{ stat.label }}</label>
-            <input v-model.number="form[stat.key]" type="number" min="1" max="100" class="input" />
+            <input v-model.number="form[stat.key]" type="number" min="1" max="5" class="input" />
           </div>
           <div class="col-span-2 flex gap-3 pt-2">
             <button type="button" class="btn-ghost flex-1" @click="showModal = false">キャンセル</button>

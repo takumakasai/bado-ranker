@@ -15,12 +15,12 @@ const mockPlayer = {
   favorite_shot: 'スマッシュ',
   bio: 'よろしくお願いします',
   background_theme: 'default',
-  stat_attack: 80,
-  stat_defense: 60,
-  stat_technique: 70,
-  stat_speed: 75,
-  stat_stamina: 65,
-  stat_mental: 72,
+  stat_attack: 4,
+  stat_defense: 3,
+  stat_technique: 4,
+  stat_speed: 4,
+  stat_stamina: 3,
+  stat_mental: 4,
 }
 
 const mockRankings = [

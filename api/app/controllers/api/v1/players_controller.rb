@@ -48,7 +48,8 @@ module Api
 
       def player_params
         params.permit(
-          :name, :photo_url, :club, :handedness, :favorite_shot, :bio, :background_theme,
+          :name, :photo_url, :club, :handedness, :gender, :favorite_shot, :bio, :background_theme,
+          :smash_speed,
           :stat_attack, :stat_defense, :stat_technique, :stat_speed, :stat_stamina, :stat_mental
         )
       end

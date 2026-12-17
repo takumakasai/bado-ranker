@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2024_06_01_000010) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_18_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -94,14 +94,16 @@ ActiveRecord::Schema[7.1].define(version: 2024_06_01_000010) do
     t.string "favorite_shot"
     t.text "bio"
     t.string "background_theme", default: "default", null: false
-    t.integer "stat_attack", default: 50, null: false
-    t.integer "stat_defense", default: 50, null: false
-    t.integer "stat_technique", default: 50, null: false
-    t.integer "stat_speed", default: 50, null: false
-    t.integer "stat_stamina", default: 50, null: false
-    t.integer "stat_mental", default: 50, null: false
+    t.integer "stat_attack", default: 3, null: false
+    t.integer "stat_defense", default: 3, null: false
+    t.integer "stat_technique", default: 3, null: false
+    t.integer "stat_speed", default: 3, null: false
+    t.integer "stat_stamina", default: 3, null: false
+    t.integer "stat_mental", default: 3, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "gender", default: 0, null: false
+    t.integer "smash_speed", default: 5, null: false
     t.index ["rank_position"], name: "index_players_on_rank_position", unique: true
     t.index ["user_id"], name: "index_players_on_user_id"
   end

@@ -11,9 +11,11 @@ const form = reactive({
   photo_url: props.player.photo_url ?? '',
   club: props.player.club ?? '',
   handedness: props.player.handedness,
+  gender: props.player.gender,
   favorite_shot: props.player.favorite_shot ?? '',
   bio: props.player.bio ?? '',
   background_theme: props.player.background_theme,
+  smash_speed: props.player.smash_speed,
   stat_attack: props.player.stat_attack,
   stat_defense: props.player.stat_defense,
   stat_technique: props.player.stat_technique,
@@ -89,12 +91,23 @@ async function onSubmit() {
               <option :value="1">左利き</option>
             </select>
           </div>
+          <div>
+            <label class="label">性別</label>
+            <select v-model.number="form.gender" class="input">
+              <option :value="0">男性</option>
+              <option :value="1">女性</option>
+            </select>
+          </div>
           <div class="col-span-2">
             <label class="label">得意ショット</label>
             <input v-model="form.favorite_shot" class="input" />
           </div>
           <div class="col-span-2">
-            <label class="label">自己紹介</label>
+            <label class="label">スマッシュの速さ ({{ form.smash_speed }})</label>
+            <input v-model.number="form.smash_speed" type="range" min="1" max="10" class="w-full accent-gold-500" />
+          </div>
+          <div class="col-span-2">
+            <label class="label">プレイの特徴</label>
             <textarea v-model="form.bio" rows="3" class="input" />
           </div>
           <div class="col-span-2">
@@ -110,7 +123,7 @@ async function onSubmit() {
           <div class="grid grid-cols-2 gap-3">
             <div v-for="stat in statFields" :key="stat.key">
               <label class="label">{{ stat.label }} ({{ form[stat.key] }})</label>
-              <input v-model.number="form[stat.key]" type="range" min="1" max="100" class="w-full accent-gold-500" />
+              <input v-model.number="form[stat.key]" type="range" min="1" max="5" class="w-full accent-gold-500" />
             </div>
           </div>
         </div>

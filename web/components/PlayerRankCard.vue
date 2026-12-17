@@ -10,8 +10,13 @@ const props = withDefaults(
     overlayColor?: 'red' | 'green'
     borderClass?: string
     highlightRing?: boolean
+    showMedalStyle?: boolean
+    showStats?: boolean
+    showFeaturedBadges?: boolean
+    showCardFrame?: boolean
+    compactRank?: boolean
   }>(),
-  { highlightRing: true }
+  { highlightRing: true, showMedalStyle: true, showStats: true, showFeaturedBadges: true, showCardFrame: true, compactRank: false }
 )
 
 const emit = defineEmits<{ click: [] }>()
@@ -52,9 +57,10 @@ const overlayBadgeClass = computed(() =>
 
 <template>
   <div
-    class="card relative flex animate-fade-in gap-3 border-2 border-transparent px-4 py-3 shadow-lg shadow-black/15 transition-transform"
+    class="relative flex flex-wrap animate-fade-in gap-3 transition-transform"
     :class="[
-      player.rank_position <= 3 && medalClass(player.rank_position),
+      showCardFrame && 'card border-2 border-transparent px-4 py-3 shadow-lg shadow-black/15',
+      player.rank_position <= 3 && showMedalStyle && medalClass(player.rank_position),
       isMe && highlightRing && 'ring-4 ring-sky-400 ring-offset-2 ring-offset-cyan-100',
       clickable && 'cursor-pointer hover:-translate-y-0.5 hover:shadow-xl',
       borderClass,
@@ -70,16 +76,17 @@ const overlayBadgeClass = computed(() =>
     </span>
 
     <div
-      class="flex h-[86px] w-[86px] shrink-0 items-center justify-center rounded-xl border-2 shadow-sm"
-      :class="rankBadgeClass(player.rank_position)"
+      class="flex shrink-0 items-center justify-center rounded-xl border-2 shadow-sm"
+      :class="[rankBadgeClass(player.rank_position), compactRank ? 'h-[48px] w-[48px]' : 'h-[86px] w-[86px]']"
     >
       <img
         v-if="CROWN_ICONS[player.rank_position]"
         :src="CROWN_ICONS[player.rank_position]"
         :alt="`${player.rank_position}位`"
-        class="h-[72px] w-[72px] object-contain"
+        :class="compactRank ? 'h-[40px] w-[40px]' : 'h-[72px] w-[72px]'"
+        class="object-contain"
       />
-      <span v-else class="text-xl font-extrabold">{{ player.rank_position }}</span>
+      <span v-else class="font-extrabold" :class="compactRank ? 'text-sm' : 'text-xl'">{{ player.rank_position }}</span>
     </div>
     <div class="hidden h-[86px] w-[86px] shrink-0 items-center justify-center overflow-hidden rounded-xl border-2 border-forest-200 bg-white/70 shadow-sm">
       <img v-if="player.photo_url" :src="player.photo_url" :alt="player.name" class="h-[44px] w-[44px] object-contain" />
@@ -97,14 +104,20 @@ const overlayBadgeClass = computed(() =>
             {{ playerTypeLabel(player.player_type) }}
           </span>
         </p>
-        <div class="flex items-center justify-between gap-2">
-          <p class="flex shrink-0 items-center gap-3 rounded-lg border border-black/5 bg-white/70 px-2 py-1 text-xl font-semibold shadow-sm">
+        <div v-if="showStats || showFeaturedBadges" class="flex items-center justify-between gap-2">
+          <p
+            v-if="showStats"
+            class="flex shrink-0 items-center gap-3 rounded-lg border border-black/5 bg-white/70 px-2 py-1 text-xl font-semibold shadow-sm"
+          >
             <span class="flex items-center gap-0.5"><i class="mdi mdi-sword text-black" /><span class="text-outline" :class="statColorClass(statRank(player.stat_attack))">{{ statRank(player.stat_attack) }}</span></span>
             <span class="flex items-center gap-0.5"><i class="mdi mdi-shield text-black" /><span class="text-outline" :class="statColorClass(statRank(player.stat_defense))">{{ statRank(player.stat_defense) }}</span></span>
-            <span class="flex items-center gap-0.5"><i class="mdi mdi-shoe-sneaker text-black" /><span class="text-outline" :class="statColorClass(statRank(player.stat_technique))">{{ statRank(player.stat_technique) }}</span></span>
+            <span class="flex items-center gap-0.5"><i class="mdi mdi-shoe-sneaker text-black" /><span class="text-outline" :class="statColorClass(statRank(player.stat_speed))">{{ statRank(player.stat_speed) }}</span></span>
             <span class="flex items-center gap-0.5"><i class="mdi mdi-scale-balance text-black" /><span class="text-outline" :class="statColorClass(statRank(player.stat_mental))">{{ statRank(player.stat_mental) }}</span></span>
           </p>
-          <div class="flex h-[38px] shrink-0 items-center justify-end gap-1 rounded-lg border border-black/5 bg-white/70 px-2 shadow-sm">
+          <div
+            v-if="showFeaturedBadges"
+            class="flex h-[38px] shrink-0 items-center justify-end gap-1 rounded-lg border border-black/5 bg-white/70 px-2 shadow-sm"
+          >
             <template v-for="i in 3" :key="i">
               <BadgeIcon
                 v-if="player.featured_badges[i - 1]"
@@ -123,6 +136,10 @@ const overlayBadgeClass = computed(() =>
         </div>
       </div>
       <slot name="action" />
+    </div>
+
+    <div v-if="$slots.details" class="w-full border-t border-black/10 pt-3">
+      <slot name="details" />
     </div>
   </div>
 </template>

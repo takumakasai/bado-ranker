@@ -19,10 +19,10 @@ RSpec.describe Player, type: :model do
     expect(duplicate.errors[:rank_position]).to be_present
   end
 
-  it "rejects stats outside of 1..100" do
+  it "rejects stats outside of 1..5" do
     expect(build(:player, stat_attack: 0)).not_to be_valid
-    expect(build(:player, stat_attack: 101)).not_to be_valid
-    expect(build(:player, stat_attack: 50)).to be_valid
+    expect(build(:player, stat_attack: 6)).not_to be_valid
+    expect(build(:player, stat_attack: 3)).to be_valid
   end
 
   describe "#featured_badges" do
